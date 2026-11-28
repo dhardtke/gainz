@@ -45,7 +45,8 @@ the server, which accepts no inbound connections, and pipes the build into
 `sudo -u gainz gainz-deploy <sha>`. The `deploy` job is skipped unless the push changed something
 the build reads: `src/` other than `*.test.ts`, `package.json`, `bun.lock`, `bunfig.toml`,
 `tsconfig.json` or `.bun-version`. A push whose previous head is unknown, such as a force push,
-always deploys. Pull requests get the `check` job only. Actions are pinned to
+always deploys, and so does a manual run on `main` (_Actions → CI → Run workflow_), which also
+publishes the image. Pull requests get the `check` job only. Actions are pinned to
 commit SHAs, and CI's Bun comes from `.bun-version`.
 
 The runner's user, `gainz-gh-runner`, may run only `/usr/local/bin/gainz-deploy` as `gainz`
