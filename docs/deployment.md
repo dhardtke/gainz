@@ -13,6 +13,28 @@ The target needs only Bun 1.4 or newer. Migrations apply on start, and `GAINZ_DE
 session cookie is `Secure`, so put an HTTPS reverse proxy in front; `http://localhost` works
 without one. See "Authentication" and "Single-file build" in `docs/backend.md`.
 
+## Container image
+
+Each deploying push to `main` also publishes `ghcr.io/dhardtke/gainz:<sha>` and `:latest`. The
+`image` job copies the `check` job's `gainz.js` onto `oven/bun:<version>-distroless`
+(`deploy/Dockerfile`), with the version taken from the build's `bun-version`. Nothing is compiled
+again, and the image has no shell or package manager. It runs as uid 65532 and keeps the database at
+`/data/gainz.sqlite`, so mount a directory that uid can write. On NixOS:
+
+```nix
+virtualisation.oci-containers.containers.gainz = {
+  image = "ghcr.io/dhardtke/gainz:<sha>";
+  volumes = [ "/var/lib/gainz:/data" ];             # chown 65532:65532
+  environment.PORT = "3000";
+  environmentFiles = [ "/var/lib/gainz/gainz.env" ]; # GAINZ_PASSWORD_HASH=<hash>, unquoted
+  extraOptions = [ "--network=host" ];
+};
+```
+
+Use host networking: the login throttle trusts `X-Forwarded-For` only from loopback (see "Reverse
+proxy" below), and behind a bridge network the proxy connects from the bridge's address instead.
+If the package is private, the server needs `podman login ghcr.io` with a `read:packages` token.
+
 The rest of this document covers this repository's own server.
 
 ## How a deploy works
