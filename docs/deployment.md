@@ -15,7 +15,12 @@ without one. See "Authentication" and "Single-file build" in `docs/backend.md`.
 
 ## Container image
 
-Each deploying push to `main` also publishes `ghcr.io/dhardtke/gainz:<sha>` and `:latest`. The
+Each deploying push to `main` also publishes `ghcr.io/dhardtke/gainz:<version>`, `:<sha>` and
+`:latest`. `<version>` is the UTC build date and the workflow's run number, such as `2026.11.28.143`:
+it only ever grows, so Renovate in the server repository can tell a newer image from an older one
+and opens the pull request that moves the server's pinned tag and digest. It is separated by dots
+only, because Renovate treats anything after a `-` as a variant name and never updates across
+variants. The
 `image` job copies the `check` job's `gainz.js` onto `oven/bun:<version>-distroless`
 (`deploy/Dockerfile`), with the version taken from the build's `bun-version`. Nothing is compiled
 again, and the image has no shell or package manager. It runs as uid 65532 and keeps the database at
@@ -23,7 +28,7 @@ again, and the image has no shell or package manager. It runs as uid 65532 and k
 
 ```nix
 virtualisation.oci-containers.containers.gainz = {
-  image = "ghcr.io/dhardtke/gainz:<sha>";
+  image = "ghcr.io/dhardtke/gainz:<version>@sha256:<digest>";
   volumes = [ "/var/lib/gainz:/data" ];             # chown 65532:65532
   environment.PORT = "3000";
   environmentFiles = [ "/var/lib/gainz/gainz.env" ]; # GAINZ_PASSWORD_HASH=<hash>, unquoted
