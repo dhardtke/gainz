@@ -49,7 +49,7 @@ Details live in `docs/`. Read the ones a task touches before starting it:
   or CSS.
 - `docs/checklists.md` — what adding an endpoint, a migration, a component or a page touches. Read
   before adding one of those, and its "Before committing" list before every commit.
-- `docs/deployment.md` — the CI workflow, the self-hosted runner and its privileges, server setup.
+- `docs/deployment.md` — the CI workflow, the container image, the reverse proxy.
   Read before changing `.github/`, the build, or anything about how gainz runs in production.
 
 That list is the only index in the repository: a document added to `docs/` is added here in the
