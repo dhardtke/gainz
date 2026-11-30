@@ -4,7 +4,7 @@ export const weightRoutes: RouteDef[] = [
   {
     pattern: /^\/weight\/?$/,
     keys: [],
-    view: async () => {
+    view: async (): Promise<Element> => {
       const { GzWeightComponent } = await import('./gz-weight.component.ts');
       return new GzWeightComponent();
     },

@@ -381,7 +381,7 @@ export class GzWorkoutDetailComponent extends GzView<WorkoutDetailData> {
       const target = Number(bar.dataset.value);
       if (bar.value !== target) {
         // A fresh element: lay out the old width first, so the transition has a start.
-        void bar.offsetWidth;
+        bar.getBoundingClientRect();
         bar.value = target;
       }
     }

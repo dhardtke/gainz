@@ -4,7 +4,7 @@ export const authRoutes: RouteDef[] = [
   {
     pattern: /^\/login\/?$/,
     keys: [],
-    view: async () => {
+    view: async (): Promise<Element> => {
       const { GzLoginComponent } = await import('./gz-login.component.ts');
       return new GzLoginComponent();
     },
