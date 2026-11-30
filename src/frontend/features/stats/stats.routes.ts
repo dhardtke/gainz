@@ -4,7 +4,7 @@ export const statsRoutes: RouteDef[] = [
   {
     pattern: /^\/?$/,
     keys: [],
-    view: async () => {
+    view: async (): Promise<Element> => {
       const { GzDashboardComponent } = await import('./gz-dashboard.component.ts');
       return new GzDashboardComponent();
     },
@@ -16,7 +16,7 @@ export const statisticsRoutes: RouteDef[] = [
   {
     pattern: /^\/stats\/?$/,
     keys: [],
-    view: async () => {
+    view: async (): Promise<Element> => {
       const { GzStatsComponent } = await import('./gz-stats.component.ts');
       return new GzStatsComponent();
     },
