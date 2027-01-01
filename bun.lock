@@ -5,7 +5,7 @@
     "": {
       "name": "gainz",
       "dependencies": {
-        "@knadh/oat": "1.1.0",
+        "@knadh/oat": "1.1.1",
       },
       "devDependencies": {
         "@types/bun": "1.5.0",
@@ -15,7 +15,7 @@
     },
   },
   "packages": {
-    "@knadh/oat": ["@knadh/oat@1.1.0", "", {}, "sha512-6nYrV+a5qiLmcyUeQmvbs6xNECaqRI37x9Ds9K8SN5jgKvJxFL+AlZQDHLELtdtp1wD1pUul29XNv8GI69gzUw=="],
+    "@knadh/oat": ["@knadh/oat@1.1.1", "", {}, "sha512-BgGqZ3vst6jIcZyAkqM1H1mwdqlCVCtOI1R/d40Vq7XN3i2FB4isN34u4qbtZb+4Pen2UlL1PbPZ2uzOn7Bvyw=="],
 
     "@types/bun": ["@types/bun@1.5.0", "", { "dependencies": { "bun-types": "1.5.0" } }, "sha512-0M9ZFP/obsQnRCvch2JAtu4i4NOCs3Joij6C/vIeAnAql2Af90NZbgrFIOY/5KCZPQ0ModYyEfF6iCD95zsawQ=="],
 
