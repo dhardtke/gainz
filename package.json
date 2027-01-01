@@ -11,8 +11,8 @@
     "fmt": "bun fmt --no-script",
     "fmt:check": "bun fmt --no-script --check",
     "hash-password": "bun run src/scripts/hash-password.ts",
-    "lint": "oxlint",
-    "lint:fix": "oxlint --fix",
+    "lint": "bun lint --no-script",
+    "lint:fix": "bun lint --no-script --fix",
     "migrate": "bun run src/scripts/migrate.ts",
     "screenshots": "bun run src/scripts/screenshots.ts",
     "seed": "bun run src/scripts/seed.ts",
@@ -27,8 +27,6 @@
   "devDependencies": {
     "@types/bun": "1.5.0",
     "happy-dom": "21.0.4",
-    "oxlint": "1.100.0",
-    "oxlint-tsgolint": "7.1.2000",
     "typescript": "7.0.2"
   },
   "engines": {

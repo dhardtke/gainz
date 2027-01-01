@@ -105,8 +105,8 @@ A row runs its requests one after another, so a blur save lands before a followi
 - A `*.routes.ts` may not import `internal/`, `*.api.ts`, `*.facade.ts`, `http/` or `ui/`; it only
   `import type`s `RouteDef`.
 
-oxlint applies only the last matching override's `no-restricted-imports`, so a narrower override
-repeats its directory's patterns.
+`bun lint` reads that file as oxlint would: it applies only the last matching override's
+`no-restricted-imports`, so a narrower override repeats its directory's patterns.
 
 **Only route views are dynamically imported. A component a view renders must be a static import in
 that view's module** — otherwise property assignments land on an un-upgraded element, shadow the
